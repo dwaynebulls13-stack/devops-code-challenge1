@@ -11,7 +11,9 @@ const app = express()
 app.use(express.json())
 
 app.use((req, res, next) => {
+    if (CORS_ORIGIN) {
     res.setHeader('Access-Control-Allow-Origin', CORS_ORIGIN)
+}
     res.setHeader('Access-Control-Allow-Methods', 'GET')
     res.setHeader('Access-Control-Allow-Headers', '*')
     next();
