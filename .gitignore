@@ -15,3 +15,6 @@ crash.*.log
 # Local environment files
 .env
 .env.*
+# Private keys and deployment plans
+*.pem
+deployment-plan.txt
