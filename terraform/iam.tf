@@ -126,7 +126,8 @@ resource "aws_iam_role_policy" "jenkins_ecs" {
         Effect = "Allow"
 
         Action = [
-          "ecs:RegisterTaskDefinition"
+          "ecs:RegisterTaskDefinition",
+          "ecs:DescribeTaskDefinition"
         ]
 
         Resource = "*"

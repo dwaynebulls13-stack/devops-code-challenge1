@@ -14,6 +14,10 @@ data "aws_ami" "jenkins" {
 }
 
 resource "aws_instance" "jenkins" {
+  lifecycle {
+    ignore_changes = [ami]
+  }
+    
   ami                  = data.aws_ami.jenkins.id
   instance_type        = var.jenkins_instance_type
   key_name             = "devops-jenkins-key"
