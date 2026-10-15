@@ -60,6 +60,7 @@ resource "aws_iam_instance_profile" "jenkins" {
   }
 }
 
+
 resource "aws_iam_role_policy" "jenkins_ecr" {
   name = "devops-challenge-jenkins-ecr-policy"
   role = aws_iam_role.jenkins.id
@@ -86,7 +87,8 @@ resource "aws_iam_role_policy" "jenkins_ecr" {
           "ecr:InitiateLayerUpload",
           "ecr:PutImage",
           "ecr:UploadLayerPart",
-          "ecr:BatchGetImage"
+          "ecr:BatchGetImage",
+          "ecr:DescribeRepositories"
         ]
 
         Resource = [
@@ -97,6 +99,7 @@ resource "aws_iam_role_policy" "jenkins_ecr" {
     ]
   })
 }
+
 
 resource "aws_iam_role_policy" "jenkins_ecs" {
   name = "devops-challenge-jenkins-ecs-policy"
