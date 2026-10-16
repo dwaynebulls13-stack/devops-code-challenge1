@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "jenkins_instance_type" {
   description = "EC2 instance type for the Jenkins controller"
   type        = string
-  default = "c7i-flex.large"
+  default     = "c7i-flex.large"
 }
 
 variable "jenkins_admin_cidr" {
